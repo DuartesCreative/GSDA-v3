@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/config.php'; require_once __DIR__.'/auth.php'; require_login(); check_csrf(); $id=(int)($_POST['id']??0); if($id>0){ $stmt=$conn->prepare("DELETE FROM automoveis WHERE id=?"); $stmt->bind_param('i',$id); $stmt->execute(); } header('Location: autos_list.php'); exit; ?>
